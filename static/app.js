@@ -251,7 +251,8 @@ function fixtureOptions(area, selected = '') {
     const fixtures = fixturesByArea.get(area) ||
         (/^Bedroom [1-4]$/.test(area) ? [...roomFixtures,'Wardrobe/drawers/shelves','Power points','Air conditioner','Furniture'] :
          /^(Bathroom(?: [1-3])?|Ensuite)$/.test(area) ? bathroomFixtures : roomFixtures);
-    const options = selected && !fixtures.includes(selected) ? [selected, ...fixtures] : fixtures;
+    const availableFixtures = [...new Set([...fixtures, 'Furniture', 'Appliances'])];
+    const options = selected && !availableFixtures.includes(selected) ? [selected, ...availableFixtures] : availableFixtures;
     return '<option value="">选择查房设施</option>' + options.map(fixture =>
         '<option value="'+esc(fixture)+'"'+(fixture===selected?' selected':'')+'>'+esc(fixture)+'</option>'
     ).join('');
